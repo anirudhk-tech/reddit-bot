@@ -1,10 +1,12 @@
 import type { ProviderInfo } from '../../shared/types';
 import { geminiProvider } from './gemini';
+import { openaiProvider } from './openai';
 import type { AIProvider } from './types';
 
 // The registry. Register new providers here.
 const PROVIDERS: Record<string, AIProvider> = {
   [geminiProvider.id]: geminiProvider,
+  [openaiProvider.id]: openaiProvider,
 };
 
 export function getProvider(id: string): AIProvider {

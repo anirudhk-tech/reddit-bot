@@ -9,6 +9,7 @@ export const CONFIG = {
 
   // LLM
   GEMINI_MODEL: 'gemini-2.5-flash',
+  OPENAI_MODEL: 'gpt-4o-mini',
 
   // HTTP
   USER_AGENT: 'reddit-bot/0.1 (local research dashboard)',

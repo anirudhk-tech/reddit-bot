@@ -31,8 +31,9 @@ assembled prompt in the debug panel, but the LLM call reports "GEMINI_API_KEY is
 
 - **Presets** (the named prompt buttons): edit `src/config/presets.ts`.
 - **Volume / model** (posts per sub, comments per post, time filter, Gemini model): `server/config.ts`.
-- **Add an AI provider** (OpenAI, Ollama, …): implement `AIProvider` in `server/providers/` and
-  register it in `server/providers/index.ts`. Nothing else needs to change; it appears in the dropdown.
+- **AI providers:** Gemini and OpenAI ship in `server/providers/`. The dropdown lists every
+  registered provider and disables any whose API key is missing. To add another (Ollama, …),
+  implement `AIProvider` and register it in `server/providers/index.ts` — nothing else changes.
 
 ## Endpoints
 
