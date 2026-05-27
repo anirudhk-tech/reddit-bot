@@ -49,3 +49,14 @@ export interface ProviderInfo {
   label: string;
   available: boolean; // e.g. is the API key configured?
 }
+
+export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+
+/** One log line. Server logs stream over SSE; client logs are added locally. */
+export interface LogEntry {
+  id: number; // positive for server entries, negative for client-side entries
+  ts: number; // epoch ms
+  level: LogLevel;
+  scope: string; // api | reddit | llm | parse | db | ui
+  msg: string;
+}

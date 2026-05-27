@@ -1,4 +1,5 @@
 import { CONFIG } from './config';
+import { log } from './logger';
 
 export interface RedditComment {
   body: string;
@@ -82,6 +83,7 @@ async function getJson(url: string, attempt = 0): Promise<unknown> {
   if ((res.status === 429 || res.status >= 500) && attempt < 3) {
     const retryAfter = Number(res.headers.get('retry-after'));
     const waitMs = retryAfter > 0 ? retryAfter * 1000 : 600 * 2 ** attempt;
+    log.warn('reddit', `HTTP ${res.status} on ${url.replace(BASE, '')} — retry ${attempt + 1}/3 in ${waitMs}ms`);
     await sleep(waitMs);
     return getJson(url, attempt + 1);
   }

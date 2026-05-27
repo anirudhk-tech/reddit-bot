@@ -1,5 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
 import { CONFIG } from '../config';
+import { log } from '../logger';
 import type { AIProvider, SummarizeArgs, SummarizeResult } from './types';
 
 // Mirrors the Insight shape in shared/types.ts. Gemini enforces this server-side,
@@ -51,6 +52,13 @@ export const geminiProvider: AIProvider = {
       },
     });
 
+    const usage = res.usageMetadata;
+    if (usage) {
+      log.debug(
+        'llm',
+        `gemini tokens: prompt=${usage.promptTokenCount} out=${usage.candidatesTokenCount} total=${usage.totalTokenCount}`,
+      );
+    }
     return { rawText: res.text ?? '', model: CONFIG.GEMINI_MODEL };
   },
 };

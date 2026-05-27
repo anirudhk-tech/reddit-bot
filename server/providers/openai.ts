@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { CONFIG } from '../config';
+import { log } from '../logger';
 import type { AIProvider, SummarizeArgs, SummarizeResult } from './types';
 
 // Same Insight shape as the Gemini provider, expressed as OpenAI Structured Outputs.
@@ -55,6 +56,13 @@ export const openaiProvider: AIProvider = {
       response_format: { type: 'json_schema', json_schema: jsonSchema },
     });
 
+    const usage = res.usage;
+    if (usage) {
+      log.debug(
+        'llm',
+        `openai tokens: prompt=${usage.prompt_tokens} out=${usage.completion_tokens} total=${usage.total_tokens}`,
+      );
+    }
     return { rawText: res.choices[0]?.message?.content ?? '', model: CONFIG.OPENAI_MODEL };
   },
 };

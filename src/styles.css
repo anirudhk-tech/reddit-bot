@@ -22,10 +22,17 @@ body {
   font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.app {
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 24px 20px 80px;
+/* Two columns: the app on the left, the live log stream pinned on the right. */
+.layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+}
+.main {
+  flex: 1 1 auto;
+  min-width: 0; /* allow shrinking so long content/pre can wrap */
+  max-width: 920px;
+  padding: 24px 28px 80px;
 }
 
 .app-head h1 {
@@ -276,3 +283,101 @@ select:focus {
   margin: 0;
   padding-left: 18px;
 }
+
+/* --- live log panel (right sidebar) --- */
+.logs {
+  flex: 0 0 440px;
+  width: 440px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b1220;
+  color: #cbd5e1;
+  border-left: 1px solid #1e293b;
+}
+.logs-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #1e293b;
+  font-size: 13px;
+}
+.logs-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b; /* disconnected */
+}
+.logs-dot.on {
+  background: #22c55e; /* streaming */
+  box-shadow: 0 0 6px #22c55e;
+}
+.logs-title {
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.logs-count {
+  color: #64748b;
+}
+.logs-clear {
+  margin-left: auto;
+  border: 1px solid #334155;
+  background: transparent;
+  color: #94a3b8;
+  border-radius: 6px;
+  padding: 2px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.logs-clear:hover {
+  color: #e2e8f0;
+  border-color: #475569;
+}
+.logs-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.logs-empty {
+  color: #475569;
+  font-style: italic;
+}
+.logline {
+  display: flex;
+  gap: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 1px 0;
+}
+.log-ts {
+  color: #475569;
+  flex: 0 0 auto;
+}
+.log-scope {
+  color: #38bdf8;
+  flex: 0 0 52px;
+  text-align: right;
+}
+.log-msg {
+  flex: 1;
+  color: #cbd5e1;
+}
+.lvl-debug .log-msg {
+  color: #94a3b8;
+}
+.lvl-warn .log-msg,
+.lvl-warn .log-scope {
+  color: #fbbf24;
+}
+.lvl-error .log-msg,
+.lvl-error .log-scope {
+  color: #f87171;
+}
+
